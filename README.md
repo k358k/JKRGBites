@@ -101,7 +101,7 @@ The project is organized into four main layers, promoting a separation of concer
      <td align="center">
       <img src="https://avatars.githubusercontent.com/u/158192154?v=4" width="100px" alt="GitHub profile picture"/><br />
       <b>J.R(<a href="https://github.com/Gyabu">Gyabu</a>)</b><br />
-      <p> Developer </p>
+      <p> Scrum Master </p>
     </td>
     <td align="center">
       <img src="https://avatars.githubusercontent.com/u/158242680?v=4" width="100px" alt="GitHub profile picture"/><br />
@@ -111,7 +111,7 @@ The project is organized into four main layers, promoting a separation of concer
     <td align="center">
       <img src="https://avatars.githubusercontent.com/u/162974622?v=4" width="100px" alt="GitHub profile picture"/><br />
       <b>Krizia(<a href="https://github.com/k358k">k358k</a>)</b><br />
-      <p> Scrum Master </p>
+      <p> Developer </p>
     </td>
   </tr>
 </table>
