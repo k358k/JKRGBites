@@ -10,7 +10,7 @@
         android:id="@+id/appNameBG2"
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="#A8A0A0"
+        android:background="#FCD07D"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView

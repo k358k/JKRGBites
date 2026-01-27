@@ -10,7 +10,7 @@
         android:id="@+id/appNameBG2"
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="#A8A0A0"
+        android:background="#FCD07D"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
@@ -28,7 +28,7 @@
 
 
 
-    <SearchView
+    <androidx.appcompat.widget.SearchView
         android:id="@+id/search_bar"
         android:layout_width="0dp"
         android:layout_height="42dp"
@@ -53,128 +53,18 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/search_bar" />
 
-    <ScrollView
-        android:id="@+id/cardScrollView"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/search_results_recycler"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="16dp"
         android:clipToPadding="false"
+        android:padding="8dp"
         android:paddingBottom="60dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/navigationBG"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/search_bar">
-<!--  android:clipToPadding="false" : allows the content to be seen through the padding
-      android:paddingBottom="60dp"  : this ensures that even though the grid goes behind the bar (navigation), you can still scroll the last row high enough so the contents aren't covered -->
-
-
-        <GridLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:columnCount="2"
-            android:padding="16dp"
-            android:alignmentMode="alignMargins">
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="200dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="8dp"
-                android:background="@drawable/resto_general_card"
-                android:backgroundTint="#BABFFF" />
-
-<!--  android:layout_columnWeight="1" : this line of code distributes the wight of the icon evely, so they are evenly spaced          -->
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="200dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="8dp"
-                android:background="@drawable/resto_general_card"
-                android:backgroundTint="#B5BD8B" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="200dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="8dp"
-                android:background="@drawable/resto_general_card"
-                android:backgroundTint="#DDBBBC" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="200dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="8dp"
-                android:background="@drawable/resto_general_card"
-                android:backgroundTint="#83B8CC" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="200dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="8dp"
-                android:background="@drawable/resto_general_card"
-                android:backgroundTint="#BABFFF" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="200dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="8dp"
-                android:background="@drawable/resto_general_card"
-                android:backgroundTint="#B5BD8B" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="200dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="8dp"
-                android:background="@drawable/resto_general_card"
-                android:backgroundTint="#DDBBBC" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="200dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="8dp"
-                android:background="@drawable/resto_general_card"
-                android:backgroundTint="#83B8CC" />
-            <View
-                android:layout_width="0dp"
-                android:layout_height="200dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="8dp"
-                android:background="@drawable/resto_general_card"
-                android:backgroundTint="#BABFFF" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="200dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="8dp"
-                android:background="@drawable/resto_general_card"
-                android:backgroundTint="#B5BD8B" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="200dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="8dp"
-                android:background="@drawable/resto_general_card"
-                android:backgroundTint="#DDBBBC" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="200dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="8dp"
-                android:background="@drawable/resto_general_card"
-                android:backgroundTint="#83B8CC" />
-
-        </GridLayout>
-    </ScrollView>
-
+        app:layout_constraintTop_toBottomOf="@+id/search_bar" />
     <View
         android:id="@+id/navigationBG"
         android:layout_width="match_parent"
@@ -233,4 +123,3 @@
 
 </androidx.constraintlayout.widget.ConstraintLayout>
 
-<!-- https://gemini.google.com/app/16f8b89c11dd291f  -->

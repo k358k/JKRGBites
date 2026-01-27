@@ -37,6 +37,10 @@
         <activity android:name=".SearchActivity" />
         <activity android:name=".ProfileActivity" />
 
+        <activity
+            android:name=".SeeAllRestaurants"
+            android:exported="false" />
+
 
     </application>
 

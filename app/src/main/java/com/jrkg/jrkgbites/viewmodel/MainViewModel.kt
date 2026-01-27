@@ -13,13 +13,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-<<<<<<< HEAD
-=======
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 
->>>>>>> bfe1199 (Updated codes to match xml and not JC)
 class MainViewModel(
     private val restaurantPicker: RestaurantPicker,
     private val swipeManager: SwipeManager,
@@ -32,14 +29,11 @@ class MainViewModel(
 
     // --- Session Manager State ---
     val sessionState: StateFlow<User?> = sessionManager.sessionState
-<<<<<<< HEAD
-=======
         .stateIn(
             viewModelScope,
             SharingStarted.WhileSubscribed(5000), // Keep it running for 5 seconds after last subscriber
             null // Initial value for the StateFlow
         )
->>>>>>> bfe1199 (Updated codes to match xml and not JC)
 
     // --- Auth Manager State ---
     private val _requiredAuthMethod = MutableStateFlow(authManager.getRequiredAuthMethod())
