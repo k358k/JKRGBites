@@ -6,6 +6,7 @@ import android.widget.Button
 import android.widget.Switch
 import android.widget.TextView
 import android.view.View
+import android.widget.ImageView
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.jrkg.jrkgbites.data.RestaurantRepository
@@ -22,6 +23,15 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var viewModel: MainViewModel
     private lateinit var shakeDetector: ShakeDetector
+
+//  *** Navigation Icon ***
+    private lateinit var homeBtn: ImageView
+    private lateinit var favoritesBtn: ImageView
+    private lateinit var pickerBtn: ImageView
+    private lateinit var searchBtn: ImageView
+    private lateinit var profileBtn: ImageView
+
+
 
     private lateinit var sessionTextView: TextView
     private lateinit var loginButton: Button
