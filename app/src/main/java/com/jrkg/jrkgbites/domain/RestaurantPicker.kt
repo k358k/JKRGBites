@@ -1,5 +1,6 @@
 package com.jrkg.jrkgbites.domain
 
+
 import com.jrkg.jrkgbites.data.RestaurantRepository
 import com.jrkg.jrkgbites.model.Restaurant
 
@@ -22,9 +23,11 @@ class RestaurantPicker(private val restaurantRepository: RestaurantRepository) {
             return null
         }
 
-        // 1. Apply the mall filter if provided.
+        // 1. Apply the filter.
+        // Note: Since 'Level' or 'tags' usually contains location info in your JSON,
+        // we check if the tags contain the mall name.
         val availableRestaurants = if (mallFilter != null) {
-            allRestaurants.filter { it.location.mall.equals(mallFilter, ignoreCase = true) }
+            allRestaurants.filter { it.tags?.contains(mallFilter) == true }
         } else {
             allRestaurants
         }
@@ -33,12 +36,12 @@ class RestaurantPicker(private val restaurantRepository: RestaurantRepository) {
             return null
         }
 
-        // 2. Pick a result based on the filterType, as described in the idea file.
+        // 2. Updated to match your new Restaurant.kt field names (Name, Cuisine, Category)
         return when (filterType) {
-            "Cuisine" -> availableRestaurants.map { it.cuisine }.distinct().randomOrNull()
-            "Category" -> availableRestaurants.map { it.category }.distinct().randomOrNull()
+            "Cuisine" -> availableRestaurants.mapNotNull { it.cuisine }.distinct().randomOrNull()
+            "Category" -> availableRestaurants.mapNotNull { it.category }.distinct().randomOrNull()
             "Resto" -> availableRestaurants.randomOrNull()?.name
-            else -> null // Return null for an unsupported filterType
+            else -> null
         }
     }
 }

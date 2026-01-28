@@ -41,6 +41,10 @@
             android:name=".SeeAllRestaurants"
             android:exported="false" />
 
+        <activity
+            android:name=".RecentlyAddedFavoriteActivity"
+            android:exported="false" />
+
 
     </application>
 

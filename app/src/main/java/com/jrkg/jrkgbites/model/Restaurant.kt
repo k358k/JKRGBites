@@ -3,19 +3,15 @@ package com.jrkg.jrkgbites.model
 import com.google.gson.annotations.SerializedName
 
 data class Restaurant(
-    val id: String,
-    val name: String,
-    val category: String,
-    val cuisine: String,
-    val location: Location,
-    val rating: Double,
-    @SerializedName("imageUrl") val imageUrl: String,
-    val description: String
-)
+    @SerializedName("ID") val id: String?,
+    @SerializedName("Name") val name: String?,
+    @SerializedName("Category") val category: String?,
+    @SerializedName("Cuisine") val cuisine: String?,
+    @SerializedName("Level") val level: String?,
+    @SerializedName("Lat") val lat: String?,
+    @SerializedName("Lng") val lng: String?,
+    @SerializedName("tags") val tags: List<String>?,
 
-data class Location(
-    val mall: String,
-    val lat: Double,
-    val lng: Double,
-    val address: String
+    // This is the key for your UI to work!
+    var isFavorite: Boolean = false
 )

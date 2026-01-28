@@ -46,14 +46,17 @@ class SwipeManager(restaurantRepository: RestaurantRepository) {
      */
     fun swipe(restaurant: Restaurant, direction: SwipeDirection) {
         // Remove the swiped restaurant from the deck.
+        // We use ?: "" to handle the nullable ID safely
         _deck.update { currentDeck -> currentDeck.filterNot { it.id == restaurant.id } }
 
         when (direction) {
             SwipeDirection.UP -> { // Add to Favorites
-                _favorites.update { it + restaurant.id }
+                restaurant.id?.let { id ->
+                    _favorites.update { it + id }
+                }
             }
             SwipeDirection.DOWN -> { // Add to "Never Again"
-                addToNeverAgain(restaurant.id)
+                addToNeverAgain(restaurant.id ?: "")
             }
             SwipeDirection.LEFT -> { // Temporarily discard for this session
                 // The restaurant is just removed from the deck.
@@ -79,7 +82,7 @@ class SwipeManager(restaurantRepository: RestaurantRepository) {
     fun resetDeck() {
         _deck.update {
             allRestaurants.filterNot { restaurant ->
-                _neverAgain.value.contains(restaurant.id)
+                _neverAgain.value.contains(restaurant.id ?: "")
             }
         }
     }

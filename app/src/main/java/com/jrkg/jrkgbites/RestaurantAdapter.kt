@@ -1,5 +1,6 @@
 package com.jrkg.jrkgbites
 
+import com.jrkg.jrkgbites.model.Restaurant
 import android.animation.AnimatorInflater
 import android.content.Context
 import android.view.LayoutInflater

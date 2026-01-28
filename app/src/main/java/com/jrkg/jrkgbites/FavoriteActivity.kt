@@ -1,5 +1,6 @@
 package com.jrkg.jrkgbites
 
+import com.jrkg.jrkgbites.model.Restaurant
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
@@ -16,14 +17,13 @@ class FavoriteActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.favorites)
 
-        // 1. Load the Data using the Restaurant class
+        // 1. Load the Data
         val restaurantList = loadRestaurantsFromJson()
 
         // 2. Setup Recently Added (Top 6)
         val recentlyAddedList = restaurantList.take(6)
         val recentRecycler = findViewById<RecyclerView>(R.id.recently_added_recycler)
-        recentRecycler.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        recentRecycler.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         recentRecycler.adapter = RestaurantAdapter(this, recentlyAddedList)
 
         // 3. Setup Category Section (Next 12)
@@ -32,15 +32,26 @@ class FavoriteActivity : AppCompatActivity() {
         categoryRecycler.layoutManager = GridLayoutManager(this, 2)
         categoryRecycler.adapter = RestaurantAdapter(this, categoryList)
 
-        // 4. Setup "See All" Click
+        // 4. Setup "See All" for Favorites (Passes the filter tag)
+        val seeAllRecentBtn = findViewById<TextView>(R.id.see_all_favorites)
+        seeAllRecentBtn.setOnClickListener {
+            val intent = Intent(this, SeeAllRestaurants::class.java)
+            intent.putExtra("SHOW_ONLY_FAVORITES", true)
+            startActivity(intent)
+        } // Properly closed
+
+        // 5. Setup "See All" Click for Categories (Shows everything)
         val seeAllBtn = findViewById<TextView>(R.id.see_all_category)
         seeAllBtn.setOnClickListener {
             val intent = Intent(this, SeeAllRestaurants::class.java)
             startActivity(intent)
-        }
+        } // Properly closed
 
+        // 6. Setup Navigation (Runs immediately when page opens)
         setupNavigation()
     }
+
+
 
     // This is the updated loading function to clear your build errors
     private fun loadRestaurantsFromJson(): List<Restaurant> {

@@ -1,5 +1,6 @@
 package com.jrkg.jrkgbites
 
+import com.jrkg.jrkgbites.model.Restaurant
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
@@ -12,15 +13,25 @@ class SeeAllRestaurants : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.see_all_restaurants)
 
-        // 1. Load EVERY restaurant using the new Restaurant class
+        // 1. Get the filter instruction from the Intent
+        // If it's null or not there, it defaults to 'false' (show everything)
+        val showOnlyFavorites = intent.getBooleanExtra("SHOW_ONLY_FAVORITES", false)
+
+        // 2. Load the data
         val fullList = loadRestaurantsFromJson()
 
-        // 2. Setup the Grid (showing everything)
+        // 3. Apply filtering if requested
+        val displayList = if (showOnlyFavorites) {
+            // Only keep restaurants where isFavorite is true
+            fullList.filter { it.isFavorite }
+        } else {
+            fullList
+        }
+
+        // 4. Setup the Grid with the filtered list
         val recycler = findViewById<RecyclerView>(R.id.all_restaurants_recycler)
         recycler.layoutManager = GridLayoutManager(this, 2)
-
-        // This now works perfectly with your updated Adapter!
-        recycler.adapter = RestaurantAdapter(this, fullList)
+        recycler.adapter = RestaurantAdapter(this, displayList)
     }
 
     private fun loadRestaurantsFromJson(): List<Restaurant> {

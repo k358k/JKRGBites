@@ -16,43 +16,41 @@ class SearchManager(restaurantRepository: RestaurantRepository) {
         restaurantRepository.getRestaurants()
     }
 
-    /**
-     * Searches and filters restaurants based on a query and optional location, then sorts the result.
-     *
-     * @param query The text to search for in restaurant name, category, or cuisine. Case-insensitive.
-     * @param sortBy The sorting order for the results.
-     * @param userLocation A Pair of the user's (Latitude, Longitude). If provided with radius, enables distance filtering.
-     * @param radiusInMeters The search radius in meters. If provided with userLocation, enables distance filtering.
-     * @return A sorted list of matching restaurants.
-     */
     fun searchAndSort(
         query: String,
         sortBy: SortOption = SortOption.BY_NAME,
         userLocation: Pair<Double, Double>? = null,
         radiusInMeters: Double? = null
     ): List<Restaurant> {
-        // 1. Text-based search
+        // 1. Text-based search (Updated to handle null-safe names/categories)
         val textResults = if (query.isBlank()) {
             allRestaurants
         } else {
             allRestaurants.filter {
                 val queryLower = query.lowercase()
-                it.name.lowercase().contains(queryLower) ||
-                it.category.lowercase().contains(queryLower) ||
-                it.cuisine.lowercase().contains(queryLower)
+                (it.name?.lowercase()?.contains(queryLower) == true) ||
+                        (it.category?.lowercase()?.contains(queryLower) == true) ||
+                        (it.cuisine?.lowercase()?.contains(queryLower) == true)
             }
         }
 
-        // 2. Location-based filtering
+        // 2. Location-based filtering (Updated to convert String Lat/Lng to Double)
         val locationResults = if (userLocation != null && radiusInMeters != null) {
             textResults.filter { restaurant ->
-                val distance = calculateDistance(
-                    startLat = userLocation.first,
-                    startLon = userLocation.second,
-                    endLat = restaurant.location.lat,
-                    endLon = restaurant.location.lng
-                )
-                distance <= radiusInMeters
+                val rLat = restaurant.lat?.toDoubleOrNull()
+                val rLng = restaurant.lng?.toDoubleOrNull()
+
+                if (rLat != null && rLng != null) {
+                    val distance = calculateDistance(
+                        startLat = userLocation.first,
+                        startLon = userLocation.second,
+                        endLat = rLat,
+                        endLon = rLng
+                    )
+                    distance <= radiusInMeters
+                } else {
+                    false
+                }
             }
         } else {
             textResults
@@ -62,14 +60,12 @@ class SearchManager(restaurantRepository: RestaurantRepository) {
         return sort(locationResults, sortBy)
     }
 
-    /**
-     * Sorts a given list of restaurants.
-     */
     private fun sort(restaurants: List<Restaurant>, option: SortOption): List<Restaurant> {
         return when (option) {
             SortOption.BY_NAME -> restaurants.sortedBy { it.name }
-            SortOption.BY_RATING_DESC -> restaurants.sortedByDescending { it.rating }
-            SortOption.BY_RATING_ASC -> restaurants.sortedBy { it.rating }
+            // Using 'level' as the rating since that's what is in your JSON
+            SortOption.BY_RATING_DESC -> restaurants.sortedByDescending { it.level?.toDoubleOrNull() ?: 0.0 }
+            SortOption.BY_RATING_ASC -> restaurants.sortedBy { it.level?.toDoubleOrNull() ?: 0.0 }
         }
     }
 }
