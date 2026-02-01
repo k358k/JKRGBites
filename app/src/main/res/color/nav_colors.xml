@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_selected="true" android:color="#E67E22" />
-    <!-- state_selected="true"  : should always be above the default item otherwise android will use it for everything and never reach the "glow" rule
-                                : we are using the state_selected because we want the color to stay that way when we are on a certain page;
-                                  if we use state_pressed : it would only glow for a split second when your finger is touching the screen-->
+    <item android:state_checked="true" android:color="#E67E22" />
     <item android:color="#2C3E50" />
 </selector>
-
-    <!-- *** this file will only work if we have the Tint Connection *** -->
-    <!-- it will only work if you tell the ImageView to use it via the android:tint attribute -->

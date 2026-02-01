@@ -12,40 +12,16 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.JRKGBites">
 
-
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.JRKGBites">
-
-        </activity>
-
-<!--   These lines act as a "permit" that allows the startActivity(Intent(...)) code in your Kotlin files to actually function     -->
-        <activity
-            android:name=".HomeActivity"
-            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-
-        <activity android:name=".FavoriteActivity" />
-        <activity android:name=".PickerActivity" />
-        <activity android:name=".SearchActivity" />
-        <activity android:name=".ProfileActivity" />
-
-        <activity
-            android:name=".SeeAllRestaurants"
-            android:exported="false" />
-
-        <activity
-            android:name=".RecentlyAddedFavoriteActivity"
-            android:exported="false" />
-
-
     </application>
-
 </manifest>

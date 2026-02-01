@@ -26,8 +26,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/appNameBG2" />
 
-
-
     <androidx.appcompat.widget.SearchView
         android:id="@+id/search_bar"
         android:layout_width="0dp"
@@ -60,66 +58,10 @@
         android:layout_marginTop="16dp"
         android:clipToPadding="false"
         android:padding="8dp"
-        android:paddingBottom="60dp"
-        app:layout_constraintBottom_toTopOf="@+id/navigationBG"
+        android:paddingBottom="70dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/search_bar" />
-    <View
-        android:id="@+id/navigationBG"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:background="#D9F2F2F2"
-        app:layout_constraintBottom_toBottomOf="parent" />
-
-    <!-- #D9F2F2F2 : 85% (D9) opacity mixed with light gey (F2F2F2)-->
-
-    <LinearLayout
-        android:id="@+id/iconContainer"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        app:layout_constraintBottom_toBottomOf="parent">
-
-        <ImageView
-            android:id="@+id/home_button"
-            android:layout_width="0dp"
-            android:layout_height="25dp"
-            android:layout_weight="1"
-            android:src="@drawable/home_button" />
-
-        <ImageView
-            android:id="@+id/favorites_button"
-            android:layout_width="0dp"
-            android:layout_height="34dp"
-            android:layout_weight="1"
-            android:src="@drawable/favorites_button" />
-
-        <ImageView
-            android:id="@+id/picker_button"
-            android:layout_width="0dp"
-            android:layout_height="25dp"
-            android:layout_weight="1"
-            android:src="@drawable/picker_button" />
-
-        <ImageView
-            android:id="@+id/search_button"
-            android:layout_width="0dp"
-            android:layout_height="25dp"
-            android:layout_weight="1"
-            android:src="@drawable/search_button"
-            app:tint="#E89B06"
-            app:tintMode="src_in"/>
-
-        <ImageView
-            android:id="@+id/profile_button"
-            android:layout_width="0dp"
-            android:layout_height="25dp"
-            android:layout_weight="1"
-            android:src="@drawable/profile_button" />
-
-    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-

@@ -1,6 +1,5 @@
 package com.jrkg.jrkgbites
 
-import com.jrkg.jrkgbites.model.Restaurant
 import android.animation.AnimatorInflater
 import android.content.Context
 import android.view.LayoutInflater
@@ -11,10 +10,11 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.jrkg.jrkgbites.model.Restaurant
 
 class RestaurantAdapter(
     private val context: Context,
-    private var restaurantList: List<Restaurant> // Updated to use Restaurant class
+    private var restaurantList: List<Restaurant>
 ) : RecyclerView.Adapter<RestaurantAdapter.RestaurantViewHolder>() {
 
     class RestaurantViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -29,28 +29,34 @@ class RestaurantAdapter(
         val backLocation: TextView = view.findViewById(R.id.back_location)
     }
 
-    // Add this so SearchActivity can refresh the cards
     fun updateList(newList: List<Restaurant>) {
         this.restaurantList = newList
         notifyDataSetChanged()
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RestaurantViewHolder {
-        val view = LayoutInflater.from(context).inflate(R.layout.item_restaurant_card, parent, false)
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_restaurant_card, parent, false)
         return RestaurantViewHolder(view)
     }
 
     override fun onBindViewHolder(holder: RestaurantViewHolder, position: Int) {
         val data = restaurantList[position]
+
+        // FIX: Use 'name' (lowercase) to match your data class variable
         val displayName = data.name ?: "Unknown Restaurant"
 
-        // Reset visibility for Recycler reuse
-        holder.cardBack.visibility = View.GONE
+        // 1. Reset card state for View Recycling
         holder.cardFront.visibility = View.VISIBLE
+        holder.cardFront.alpha = 1f
+        holder.cardBack.visibility = View.GONE
+        holder.cardBack.alpha = 0f
+
+        // 2. Set Front Info
         holder.frontName.text = displayName
 
-        // --- LOGO LOGIC ---
-        var resourceName = displayName.lowercase()
+        // Logo Logic: matches "Ajisen Ramen" to "ajisen_ramen"
+        val resourceName = displayName.lowercase()
             .replace(" ", "_")
             .replace("-", "_")
             .replace(".", "")
@@ -65,44 +71,40 @@ class RestaurantAdapter(
             holder.frontLogo.setImageResource(android.R.drawable.ic_menu_gallery)
         }
 
-        // --- BACK OF CARD ---
+        // 3. Set Back Info - Fixed to use the variables in your Restaurant.kt
         holder.backName.text = displayName
-        holder.backCategory.text = "${data.category ?: "N/A"} • ${data.cuisine ?: "N/A"}"
+        holder.backCategory.text = "${data.cuisine ?: "N/A"} • ${data.category ?: "N/A"}"
         holder.backLocation.text = data.level ?: "No Level Info"
-        holder.backDetails.text = data.tags?.joinToString(", ") ?: "No tags available"
+        holder.backDetails.text = data.tags?.joinToString(", ") ?: "No tags"
 
-        // --- FLIP LOGIC  ---
+        // 4. Flip Animation Logic
         holder.container.setOnClickListener {
-            val isFrontVisible = holder.cardFront.visibility == View.VISIBLE
-
-            // Load animations
             val frontAnim = AnimatorInflater.loadAnimator(context, R.animator.card_flip_front)
             val backAnim = AnimatorInflater.loadAnimator(context, R.animator.card_flip_back)
 
-            if (isFrontVisible) {
+            if (holder.cardFront.visibility == View.VISIBLE) {
                 frontAnim.setTarget(holder.cardFront)
                 backAnim.setTarget(holder.cardBack)
 
                 holder.cardBack.visibility = View.VISIBLE
+                holder.cardBack.alpha = 1f
                 frontAnim.start()
                 backAnim.start()
 
-                // Hide front after half the animation
-                holder.cardFront.postDelayed({ holder.cardFront.visibility = View.GONE }, 500)
+                holder.cardFront.postDelayed({ holder.cardFront.visibility = View.GONE }, 250)
             } else {
                 frontAnim.setTarget(holder.cardBack)
                 backAnim.setTarget(holder.cardFront)
 
                 holder.cardFront.visibility = View.VISIBLE
+                holder.cardFront.alpha = 1f
                 frontAnim.start()
                 backAnim.start()
 
-                // Hide back after half the animation
-                holder.cardBack.postDelayed({ holder.cardBack.visibility = View.GONE }, 500)
+                holder.cardBack.postDelayed({ holder.cardBack.visibility = View.GONE }, 250)
             }
         }
     }
-
 
     override fun getItemCount(): Int = restaurantList.size
 }
