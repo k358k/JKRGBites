@@ -6,14 +6,13 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ProgressBar
 import android.widget.TextView
-
 import android.widget.Toast
-
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.Lifecycle
+import androidx.navigation.fragment.findNavController // ADDED: Required for navigation
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -55,13 +54,18 @@ class HomeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         recyclerViewRestaurants = binding.recyclerViewRestaurants
-                progressBarHome = binding.progressBarHome
-                textViewEmptyState = binding.textViewEmptyState
-        
-                viewModel = ViewModelProvider(requireActivity(), MainViewModelFactory(requireActivity().application))[MainViewModel::class.java]
-        
-                setupRecyclerView()
-                observeData()
+        progressBarHome = binding.progressBarHome
+        textViewEmptyState = binding.textViewEmptyState
+
+        viewModel = ViewModelProvider(requireActivity(), MainViewModelFactory(requireActivity().application))[MainViewModel::class.java]
+
+        setupRecyclerView()
+        observeData()
+
+        // ADDED: Navigation logic for the Add Button
+        binding.fabAdd.setOnClickListener {
+            findNavController().navigate(R.id.to_addRestaurant)
+        }
     }
 
     private fun setupRecyclerView() {
